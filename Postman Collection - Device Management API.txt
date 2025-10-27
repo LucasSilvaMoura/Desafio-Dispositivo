@@ -1,0 +1,93 @@
+# 📮 Postman Collection - Device Management API
+
+## Variáveis de Ambiente
+```
+BASE_URL = http://localhost:81/api
+TOKEN = (será gerado após login)
+```
+
+## 1️Register
+**POST** `{{BASE_URL}}/register`
+
+Body (JSON):
+```json
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "password123",
+  "password_confirmation": "password123"
+}
+```
+
+## 2️Login
+**POST** `{{BASE_URL}}/login`
+
+Body (JSON):
+```json
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+```
+
+Response: Copiar o `token` para usar nas próximas requisições
+
+## 3️Create Device
+**POST** `{{BASE_URL}}/devices`
+
+Headers:
+```
+Authorization: Bearer {{TOKEN}}
+```
+
+Body (JSON):
+```json
+{
+  "name": "iPhone 13",
+  "location": "Office",
+  "purchase_date": "2024-01-15",
+  "in_use": false
+}
+```
+
+## 4️List Devices
+**GET** `{{BASE_URL}}/devices?page=1&location=Office&in_use=true`
+
+Headers:
+```
+Authorization: Bearer {{TOKEN}}
+```
+
+## 5️Update Device
+**PUT** `{{BASE_URL}}/devices/1`
+
+Headers:
+```
+Authorization: Bearer {{TOKEN}}
+```
+
+Body (JSON):
+```json
+{
+  "name": "iPhone 13 Pro",
+  "location": "Home",
+  "purchase_date": "2024-01-20",
+  "in_use": true
+}
+```
+
+## 6️Toggle Device Use
+**PATCH** `{{BASE_URL}}/devices/1/use`
+
+Headers:
+```
+Authorization: Bearer {{TOKEN}}
+```
+
+## 7️Delete Device
+**DELETE** `{{BASE_URL}}/devices/1`
+
+Headers:
+```
+Authorization: Bearer {{TOKEN}}
+```
